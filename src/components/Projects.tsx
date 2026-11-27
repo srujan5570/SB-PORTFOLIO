@@ -69,7 +69,7 @@ const projects = [
   },
 ]
 
-function ParallaxSection({ children, delay = 0 }: { children: React.ReactNode; delay?: number }) {
+function ParallaxSection({ children, delay = 0, style }: { children: React.ReactNode; delay?: number; style?: React.CSSProperties }) {
   const [ref, inView] = useInView({ threshold: 0.1, triggerOnce: true })
   return (
     <motion.div
@@ -77,6 +77,7 @@ function ParallaxSection({ children, delay = 0 }: { children: React.ReactNode; d
       initial={{ opacity: 0, y: 60 }}
       animate={inView ? { opacity: 1, y: 0 } : {}}
       transition={{ duration: 0.7, delay, ease: [0.25, 0.46, 0.45, 0.94] }}
+      style={style}
     >
       {children}
     </motion.div>
@@ -102,7 +103,7 @@ export default function Projects() {
 
         <div className="projects-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '2rem' }}>
           {projects.map((project, i) => (
-            <ParallaxSection key={project.title} delay={i * 0.12}>
+            <ParallaxSection key={project.title} delay={i * 0.12} style={{ height: '100%' }}>
               <motion.div
                 className="glass-card"
                 initial={{ opacity: 0, y: 40 }}
@@ -114,7 +115,7 @@ export default function Projects() {
                   borderColor: `${project.color}40`,
                   boxShadow: `0 30px 80px rgba(0,0,0,0.4), 0 0 60px ${project.color}15`,
                 }}
-                style={{ padding: 0, overflow: 'hidden', position: 'relative', cursor: 'default' }}
+                style={{ padding: 0, overflow: 'hidden', position: 'relative', cursor: 'default', height: '100%', display: 'flex', flexDirection: 'column' }}
               >
                 <motion.div
                   animate={{ backgroundPosition: ['0% 0%', '100% 0%', '0% 0%'] }}
@@ -127,7 +128,7 @@ export default function Projects() {
                   }}
                 />
 
-                <div style={{ padding: '2rem' }}>
+                <div style={{ padding: '2rem', flex: 1, display: 'flex', flexDirection: 'column' }}>
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.8rem' }}>
                     <motion.div
                       whileHover={{ rotate: 15, scale: 1.1 }}
@@ -182,7 +183,7 @@ export default function Projects() {
                     ))}
                   </div>
 
-                  <div style={{ display: 'flex', gap: '1rem' }}>
+                  <div style={{ display: 'flex', gap: '1rem', marginTop: 'auto', flexWrap: 'wrap' }}>
                     {Object.entries(project.links).map(([key, href]) => (
                       <motion.a
                         key={key}
@@ -198,6 +199,7 @@ export default function Projects() {
                           fontSize: '0.8rem',
                           fontFamily: 'var(--font-mono)',
                           textTransform: 'capitalize',
+                          whiteSpace: 'nowrap',
                           transition: 'color 0.3s',
                         }}
                       >

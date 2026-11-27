@@ -135,7 +135,7 @@ export default function Navbar() {
             exit={{ opacity: 0, y: -20 }}
             transition={{ duration: 0.2 }}
             style={{
-              position: 'fixed',
+              position: 'absolute',
               top: '100%',
               left: 0,
               right: 0,

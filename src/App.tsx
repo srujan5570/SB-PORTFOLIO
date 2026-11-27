@@ -23,12 +23,14 @@ export default function App() {
         background: 'linear-gradient(180deg, rgba(10,10,31,0.3) 0%, rgba(10,10,31,0.5) 50%, rgba(10,10,31,0.3) 100%)',
       }}>
         <Navbar />
-        <Hero />
-        <About />
-        <Experience />
-        <Skills />
-        <Projects />
-        <Contact />
+        <main>
+          <Hero />
+          <About />
+          <Experience />
+          <Skills />
+          <Projects />
+          <Contact />
+        </main>
         <Footer />
       </div>
     </div>

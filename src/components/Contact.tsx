@@ -25,7 +25,7 @@ export default function Contact() {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault()
-    window.open(`mailto:srujanbanoth0@gmail.com?subject=Portfolio Contact from ${formState.name}&body=${encodeURIComponent(formState.message)}`)
+    window.open(`mailto:srujanbanoth0@gmail.com?subject=${encodeURIComponent(`Portfolio Contact from ${formState.name}`)}&body=${encodeURIComponent(`Name: ${formState.name}\nEmail: ${formState.email}\n\n${formState.message}`)}`)
     setSent(true)
     setTimeout(() => setSent(false), 3000)
   }
@@ -122,6 +122,8 @@ export default function Contact() {
                     href={link.href}
                     target="_blank"
                     rel="noopener noreferrer"
+                    aria-label={link.label}
+                    title={link.label}
                     whileHover={{ y: -4, scale: 1.1 }}
                     style={{
                       width: 44,
@@ -177,10 +179,12 @@ export default function Contact() {
 
               {['NAME', 'EMAIL'].map((label) => (
                 <div key={label} style={{ marginBottom: '1.5rem' }}>
-                  <label style={{ display: 'block', color: 'var(--text-muted)', fontSize: '0.75rem', fontFamily: 'var(--font-mono)', marginBottom: '0.5rem', letterSpacing: 1 }}>
+                  <label htmlFor={label.toLowerCase()} style={{ display: 'block', color: 'var(--text-muted)', fontSize: '0.75rem', fontFamily: 'var(--font-mono)', marginBottom: '0.5rem', letterSpacing: 1 }}>
                     {'// '}{label}
                   </label>
                   <motion.input
+                    id={label.toLowerCase()}
+                    name={label.toLowerCase()}
                     type={label === 'EMAIL' ? 'email' : 'text'}
                     required
                     value={label === 'NAME' ? formState.name : formState.email}
@@ -203,10 +207,12 @@ export default function Contact() {
               ))}
 
               <div style={{ marginBottom: '1.5rem' }}>
-                <label style={{ display: 'block', color: 'var(--text-muted)', fontSize: '0.75rem', fontFamily: 'var(--font-mono)', marginBottom: '0.5rem', letterSpacing: 1 }}>
+                <label htmlFor="message" style={{ display: 'block', color: 'var(--text-muted)', fontSize: '0.75rem', fontFamily: 'var(--font-mono)', marginBottom: '0.5rem', letterSpacing: 1 }}>
                   {'// '}MESSAGE
                 </label>
                 <motion.textarea
+                  id="message"
+                  name="message"
                   required
                   rows={5}
                   value={formState.message}

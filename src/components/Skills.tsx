@@ -28,7 +28,7 @@ const skillCategories = [
   },
 ]
 
-function ParallaxSection({ children, delay = 0 }: { children: React.ReactNode; delay?: number }) {
+function ParallaxSection({ children, delay = 0, style }: { children: React.ReactNode; delay?: number; style?: React.CSSProperties }) {
   const [ref, inView] = useInView({ threshold: 0.1, triggerOnce: true })
   return (
     <motion.div
@@ -36,6 +36,7 @@ function ParallaxSection({ children, delay = 0 }: { children: React.ReactNode; d
       initial={{ opacity: 0, y: 60 }}
       animate={inView ? { opacity: 1, y: 0 } : {}}
       transition={{ duration: 0.7, delay, ease: [0.25, 0.46, 0.45, 0.94] }}
+      style={style}
     >
       {children}
     </motion.div>
@@ -59,9 +60,9 @@ export default function Skills() {
           </motion.h2>
         </ParallaxSection>
 
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '1.5rem' }}>
+        <div className="skills-grid">
           {skillCategories.map((cat, i) => (
-            <ParallaxSection key={cat.title} delay={i * 0.15}>
+            <ParallaxSection key={cat.title} delay={i * 0.15} style={{ height: '100%' }}>
               <motion.div
                 className="glass-card"
                 whileHover={{
@@ -69,7 +70,7 @@ export default function Skills() {
                   borderColor: `${cat.color}40`,
                   boxShadow: `0 20px 60px rgba(0,0,0,0.3), 0 0 50px ${cat.color}15`,
                 }}
-                style={{ padding: '2rem', position: 'relative', overflow: 'hidden' }}
+                style={{ padding: '2rem', position: 'relative', overflow: 'hidden', height: '100%' }}
               >
                 <motion.div
                   animate={{ rotate: [0, 360] }}
